@@ -1,16 +1,15 @@
-import google.generativeai as genai
 import os
 import json
+from google import genai
 
 class GenerateImageComponents:
     def __init__(self):
-        genai.configure(api_key=os.environ.get("API_KEY"))
-        self.model = genai.GenerativeModel(model_name="gemini-1.5-flash")
+        self.client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        self.model = "gemini-3.5-flash-lite"
         self.PROMT = 'generate me a single sentence title and two sentence description for this image in JSON format'
 
     def upload_to_gemini(self, path, mime_type=None):
-        file = genai.upload_file(path, mime_type=mime_type)
-        return file
+        return self.client.files.upload(file=path, config={"mime_type": mime_type})
         
 
     def getCaptionAndDescription(self, image):
@@ -18,7 +17,10 @@ class GenerateImageComponents:
         img = self.upload_to_gemini(image.filename, mime_type="image/jpeg")
         os.remove(image.filename)
         part = [img, self.PROMT]
-        response = self.model.generate_content(part)
+        response = self.client.models.generate_content(
+                        model=self.model,
+                        contents=[img, self.PROMT],
+                    )
         l = []
         print(response.text)
         try:

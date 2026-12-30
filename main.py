@@ -113,4 +113,4 @@ def getfile(imagename):
     return Response(io.BytesIO(file_data), mimetype='image/jpeg')
 
 if __name__ == "__main__":
-    app.run(host="localhost",port=5060, debug=True)
+    app.run(host="localhost",port=5000, debug=True)
