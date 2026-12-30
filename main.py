@@ -15,7 +15,7 @@ app = Flask(__name__)
 def index():
     
     indexhtml = """
-    <body>
+    <body bgcolor='#9b9bc7'>
     <br/>
     <form action="/upload" method="post" enctype="multipart/form-data">
         <table align = 'center'>
